@@ -101,18 +101,18 @@ impl Audio {
     }
 
     /// Get the count of bytes, left to play, from the audio DMA interface.
-    pub fn get_dma_bytes_left() -> u32 {
-        unsafe { ffi::AUDIO_GetDMABytesLeft() }
+    pub fn get_dma_bytes_left() -> usize {
+        unsafe { ffi::AUDIO_GetDMABytesLeft() as usize }
     }
 
     /// Get the audio DMA flag.
-    pub fn get_dma_enable_flag() -> u16 {
-        unsafe { ffi::AUDIO_GetDMAEnableFlag() }
+    pub fn get_dma_enable_flag() -> bool {
+        unsafe { ffi::AUDIO_GetDMAEnableFlag() != 0 }
     }
 
     /// Get the DMA transfer length configured in the audio DMA interface.
-    pub fn get_dma_length() -> u32 {
-        unsafe { ffi::AUDIO_GetDMALength() }
+    pub fn get_dma_length() -> usize {
+        unsafe { ffi::AUDIO_GetDMALength() as usize }
     }
 
     /// Get the main memory address for the DMA operation.
