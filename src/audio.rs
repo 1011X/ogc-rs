@@ -31,9 +31,11 @@ pub enum SampleRate {
 /// Implementation of the audio service.
 impl Audio {
     /// Initialization of the audio service.
+    /// 
+    /// This will call `AUDIO_Init()` with a null pointer, which means callback functions
+    /// will not have any stack space for variables.
     pub fn init() -> Self {
         unsafe {
-            // For now this is a mutable null pointer.
             // libogc is fine with this, but this should be changed in the future.
             ffi::AUDIO_Init(ptr::null_mut());
 
