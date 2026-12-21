@@ -42,7 +42,7 @@ impl Audio {
     }
 
     /// Initialize an audio DMA transfer.
-    fn init_dma(data: &Buf32) {
+    pub fn init_dma(data: &Buf32) {
         unsafe {
             ffi::AUDIO_InitDMA(data.as_ptr().addr() as u32, data.len() as u32);
         }
@@ -52,21 +52,21 @@ impl Audio {
     ///
     /// Starts to transfer the data from main memory to the audio interface through DMA.
     /// This call should follow the call to ``init_dma`` which is used to initialize DMA transfers.
-    fn start_dma() {
+    pub fn start_dma() {
         unsafe {
             ffi::AUDIO_StartDMA();
         }
     }
 
     /// Stop the previously started audio DMA operation.
-    fn stop_dma() {
+    pub fn stop_dma() {
         unsafe {
             ffi::AUDIO_StopDMA();
         }
     }
 
     /// Register a user callback function for the ``audio`` streaming interface.
-    fn register_stream_callback<F>(callback: Box<F>)
+    pub fn register_stream_callback<F>(callback: Box<F>)
     where
         F: Fn(u32),
     {
@@ -84,7 +84,7 @@ impl Audio {
     ///
     /// This callback will be called whenever the audio DMA requests new data.
     /// Internally the DMA buffers are double buffered.
-    fn register_dma_callback<F>(callback: Box<F>)
+    pub fn register_dma_callback<F>(callback: Box<F>)
     where
         F: Fn(),
     {
@@ -99,60 +99,60 @@ impl Audio {
     }
 
     /// Get the count of bytes, left to play, from the audio DMA interface.
-    fn get_dma_bytes_left() -> u32 {
+    pub fn get_dma_bytes_left() -> u32 {
         unsafe { ffi::AUDIO_GetDMABytesLeft() }
     }
 
     /// Get the audio DMA flag.
-    fn get_dma_enable_flag() -> u16 {
+    pub fn get_dma_enable_flag() -> u16 {
         unsafe { ffi::AUDIO_GetDMAEnableFlag() }
     }
 
     /// Get the DMA transfer length configured in the audio DMA interface.
-    fn get_dma_length() -> u32 {
+    pub fn get_dma_length() -> u32 {
         unsafe { ffi::AUDIO_GetDMALength() }
     }
 
     /// Get the main memory address for the DMA operation.
-    fn get_dma_address() -> u32 {
+    pub fn get_dma_address() -> u32 {
         unsafe { ffi::AUDIO_GetDMAStartAddr() }
     }
 
     /// Reset the stream sample count register.
-    fn reset_sample_count() {
+    pub fn reset_sample_count() {
         unsafe {
             ffi::AUDIO_ResetStreamSampleCnt();
         }
     }
 
     /// Set the sample count for the stream trigger.
-    fn set_trigger_count(count: u32) {
+    pub fn set_trigger_count(count: u32) {
         unsafe {
             ffi::AUDIO_SetStreamTrigger(count);
         }
     }
 
     /// Get streaming sample rate.
-    fn get_samplerate() -> SampleRate {
+    pub fn get_samplerate() -> SampleRate {
         let r = unsafe { ffi::AUDIO_GetStreamSampleRate() };
         SampleRate::try_from(r).unwrap()
     }
 
     /// Get the sampling rate for the DSP interface.
-    fn get_dsp_samplerate() -> SampleRate {
+    pub fn get_dsp_samplerate() -> SampleRate {
         let r = unsafe { ffi::AUDIO_GetDSPSampleRate() };
         SampleRate::try_from(r).unwrap()
     }
 
     /// Set the sample rate for the streaming audio interface.
-    fn set_samplerate(samplerate: SampleRate) {
+    pub fn set_samplerate(samplerate: SampleRate) {
         unsafe {
             ffi::AUDIO_SetStreamSampleRate(samplerate.into());
         }
     }
 
     /// Set the sampling rate for the DSP interface.
-    fn set_dsp_samplerate(samplerate: SampleRate) {
+    pub fn set_dsp_samplerate(samplerate: SampleRate) {
         // TODO: Check implementation.
         let sample_rate: u32 = samplerate.into();
 
@@ -162,35 +162,35 @@ impl Audio {
     }
 
     /// Get the play state from the streaming audio interface.
-    fn get_playstate() -> PlayState {
+    pub fn get_playstate() -> PlayState {
         let r = unsafe { ffi::AUDIO_GetStreamPlayState() };
         PlayState::try_from(r).unwrap()
     }
 
     /// Set the play state for the streaming audio interface.
-    fn set_playstate(playstate: PlayState) {
+    pub fn set_playstate(playstate: PlayState) {
         unsafe {
             ffi::AUDIO_SetStreamPlayState(playstate.into());
         }
     }
 
     /// Get streaming volume on the left channel.
-    fn get_volume_left() -> u8 {
+    pub fn get_volume_left() -> u8 {
         unsafe { ffi::AUDIO_GetStreamVolLeft() }
     }
 
     /// Set streaming volume on the left channel.
-    fn set_volume_left(volume: u8) {
+    pub fn set_volume_left(volume: u8) {
         unsafe { ffi::AUDIO_SetStreamVolLeft(volume) }
     }
 
     /// Get streaming volume on the right channel.
-    fn get_volume_right() -> u8 {
+    pub fn get_volume_right() -> u8 {
         unsafe { ffi::AUDIO_GetStreamVolRight() }
     }
 
     /// Set streaming volume on the right channel.
-    fn set_volume_right(volume: u8) {
+    pub fn set_volume_right(volume: u8) {
         unsafe { ffi::AUDIO_SetStreamVolRight(volume) }
     }
 }
