@@ -16,16 +16,16 @@ pub struct Audio;
 #[derive(IntoPrimitive, TryFromPrimitive, Debug, Eq, PartialEq)]
 #[repr(u32)]
 pub enum PlayState {
-    Started = 1,
-    Stopped = 0,
+    Started = ffi::AI_STREAM_START,
+    Stopped = ffi::AI_STREAM_STOP,
 }
 
 /// The sample rate of the ``audio`` service.
 #[derive(IntoPrimitive, TryFromPrimitive, Debug, Eq, PartialEq)]
 #[repr(u32)]
 pub enum SampleRate {
-    FortyEightKhz = 1,
-    ThirtySixKhz = 0,
+    FortyEightKhz = ffi::AI_SAMPLERATE_48KHZ,
+    ThirtyTwoKhz = ffi::AI_SAMPLERATE_32KHZ,
 }
 
 /// Implementation of the audio service.
