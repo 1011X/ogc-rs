@@ -2,7 +2,7 @@
 //!
 //! This module implements a safe wrapper around the audio functions found in ``audio.h``.
 
-use crate::ffi;
+use crate::{ffi, Buf32};
 use alloc::boxed::Box;
 use core::{convert::TryFrom, mem, ptr};
 use num_enum::{IntoPrimitive, TryFromPrimitive};
@@ -42,17 +42,9 @@ impl Audio {
     }
 
     /// Initialize an audio DMA transfer.
-    fn init_dma(data: &[u8]) {
+    fn init_dma(data: &Buf32) {
         unsafe {
-            // libogc has strict restrictions on data alignment and length.
-            assert_eq!(
-                32,
-                mem::align_of_val(data),
-                "Data is not aligned correctly."
-            );
-            assert_eq!(0, data.len() % 32, "Data length is not a multiple of 32.");
-
-            ffi::AUDIO_InitDMA(data.as_ptr() as u32, data.len() as u32);
+            ffi::AUDIO_InitDMA(data.as_ptr().addr() as u32, data.len() as u32);
         }
     }
 
