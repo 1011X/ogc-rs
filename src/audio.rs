@@ -106,7 +106,9 @@ impl Audio {
     }
 
     /// Get the audio DMA flag.
-    pub fn get_dma_enable_flag() -> bool {
+    /// 
+    /// Returns true when DMA has been started, otherwise returns false.
+    pub fn is_dma_enabled() -> bool {
         unsafe { ffi::AUDIO_GetDMAEnableFlag() != 0 }
     }
 
